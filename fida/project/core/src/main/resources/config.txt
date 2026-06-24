@@ -1,0 +1,1 @@
+#STOCK_CAP_DAILY#StockCollector#ON#*/30 * * * *

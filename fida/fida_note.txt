@@ -1,0 +1,53 @@
+PostgreSQL Connection Info
+=========================
+Container : fida_postgres
+Image     : postgres:17
+Database  : fida
+User      : fida_user
+Password  : fida_pass
+Host      : localhost
+Port      : 5432
+Data Vol  : fida_pgdata
+
+JDBC URL  : jdbc:postgresql://localhost:5432/fida
+
+Docker Commands
+---------------
+Start  : docker compose up -d
+Stop   : docker compose down
+Logs   : docker logs fida_postgres
+Shell  : docker exec -it fida_postgres psql -U fida_user -d fida
+
+Architecture Diagram
+====================
+
++-------------------------------------------------------------+
+|                    Docker Compose                           |
+|                                                             |
+|  +---------------------+      +----------------------+     |
+|  |     Java App        |      |     PostgreSQL 17     |     |
+|  |                     |      |                       |     |
+|  |  1. Scheduler/Main  |      |  +----------------+   |     |
+|  |       |             |      |  |   Tables       |   |     |
+|  |       v             |      |  |  (raw data)    |   |     |
+|  |  2. API Client      |      |  +----------------+   |     |
+|  |   (HTTP GET)        |      |         ^             |     |
+|  |       |             |      |         |             |     |
+|  |       v             |      |  +----------------+   |     |
+|  |  3. JSON Parser     |      |  |  Stored Procs  |   |     |
+|  |   (map to model)    |      |  |  save_data()   |   |     |
+|  |       |             |      |  +----------------+   |     |
+|  |       v             | JDBC |         ^             |     |
+|  |  4. JDBC Caller  ---+------+--- call save_data()  |     |
+|  |   (CallableStmt)    |      |                       |     |
+|  +---------------------+      +----------------------+     |
+|                                                             |
++-------------------------------------------------------------+
+             |
+             | HTTP
+             v
+   +------------------+
+   |  Finance API     |
+   |  (Yahoo, Alpha   |
+   |   Vantage, etc.) |
+   +------------------+

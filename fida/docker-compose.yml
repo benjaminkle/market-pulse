@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: fida_postgres
+    environment:
+      POSTGRES_DB: fida
+      POSTGRES_USER: fida_user
+      POSTGRES_PASSWORD: fida_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - fida_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  fida_pgdata:
