@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/DevTools/AndroidSDK/platform-tools/**)",
+      "Bash(./adb.exe -s 127.0.0.1:5555 shell input tap 835 100)",
+      "Bash(./adb.exe -s 127.0.0.1:5555 shell input tap 1020 240)",
+      "Bash(./adb.exe -s 127.0.0.1:5555 shell input tap 1111 266)",
+      "Bash(./adb.exe -s 127.0.0.1:5555 shell input tap 20 90)",
+      "Bash(./adb.exe -s 127.0.0.1:5555 shell input tap 22 198)",
+      "Bash(./adb.exe -s 127.0.0.1:5555 shell input tap 1050 680)",
+      "Bash(./adb.exe -s 127.0.0.1:5555 shell input tap 1129 1111)",
+      "Bash(./adb.exe -s 127.0.0.1:5555 shell input tap 1050 580)",
+      "Bash(where python *)",
+      "Bash(python -c \"import pytesseract\")",
+      "Bash(python -c \"import cv2\")",
+      "Bash(python -c \"import PIL\")",
+      "Bash(python -c \"import numpy\")",
+      "Bash(where py *)",
+      "Bash(py --version)",
+      "Read(//c/Users/Admin/AppData/Local/Programs/**)",
+      "Bash(where python3 *)",
+      "PowerShell(Get-Command *)",
+      "Bash(where tesseract *)",
+      "Read(//c/Program Files/**)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-Admin-Desktop-mu-auto\\\\c09a85c0-7ca5-463a-a478-096ad9665e5a\\\\scratchpad\\\\ocr_check.ps1\")",
+      "Skill(artifact-design)",
+      "Artifact"
+    ]
+  }
+}

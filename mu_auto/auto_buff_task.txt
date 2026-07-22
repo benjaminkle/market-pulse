@@ -1,0 +1,32 @@
+Print Start Buff
+#Run command to connect to device: bdb connect
+#Auto-train
+Wait 15 seconds for games response
+#Create team
+Wait 3 seconds for games response
+#Check request
+Wait 2 seconds for games response
+#Loop every 5 second, do:
+	#Scan text -> Result text store in a list for #Conditon check: 
+		If (the list not contains IgnoreCase: "tuca" or "Bumbl3t" or "air")
+			Result No
+		Else
+			If (the list contains IgnoreCase: "lvl.")
+				Result Yes
+			Else
+				Result No
+			End If
+		End if
+	If result of #Scan text : Yes
+		#Accept member
+		#Close request
+		Print result of task #Scan text : Yes or No + texts matched in the list
+		#Buff
+		#Kick
+		Print Buff done
+		#Check request
+		Wait 500ms for games response
+	End if
+End Loop
+
+* Requirement: interval time between adb command: 800ms to wait for game repsonse, in case one adb command error, print the current command and error, end the program.

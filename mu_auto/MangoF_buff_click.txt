@@ -1,0 +1,32 @@
+#Configurations and Commands
+{
+	{SDK_PLATFORM_TOOLS_PATH: 'C:\DevTools\AndroidSDK\platform-tools'},
+	{ADB_CONNECT: '.\adb.exe connect 127.0.0.1:5555'},
+	{ADB_SHELL_INPUT_TAP: '.\adb.exe -s 127.0.0.1:5555 shell input tap'},
+}
+#Auto-train
+835 100
+1020 240
+1111 266
+#Create team
+20 90
+20 198
+180 175
+#Check request
+188 230
+250 430
+#Close request
+1122 111 //(x) close
+#Accept member
+1033 233 //accept
+#Buff
+170 130 //select first
+376 217 //select buff
+1056 455 //buff defense
+1056 455 //buff defense
+980 555 //buff attack
+980 555 //buff attack
+515 23 //(x) un-select
+#Kick
+170 130 //select first
+385 136 //kick first
