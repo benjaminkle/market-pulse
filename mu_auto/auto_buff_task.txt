@@ -1,7 +1,5 @@
 Print Start Buff
 #Run command to connect to device: bdb connect
-#Auto-train
-Wait 15 seconds for games response
 #Create team
 Wait 3 seconds for games response
 #Check request

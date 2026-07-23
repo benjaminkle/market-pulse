@@ -19,7 +19,7 @@ param([string]$Group)
 $ErrorActionPreference = "Stop"
 
 $ConfigFile   = Join-Path $PSScriptRoot "MangoF_buff_click.txt"
-$AdbInterval  = 800   # ms, requirement: wait between adb commands for game response
+$AdbInterval  = 500   # ms, requirement: wait between adb commands for game response
 $LoopInterval = 5     # seconds, requirement: loop every 5s
 $ScanNames    = @("tuca", "Bumbl3t", "air")   # hardcoded for now, per instruction
 
@@ -177,8 +177,8 @@ if ($Group) {
 }
 
 Write-Host "Start Buff"
-Invoke-TapGroup -GroupName "Auto-train"
-Start-Sleep -Seconds 15
+#Invoke-TapGroup -GroupName "Auto-train"
+#Start-Sleep -Seconds 15
 Invoke-TapGroup -GroupName "Create team"
 Start-Sleep -Seconds 3
 Invoke-TapGroup -GroupName "Check request"
