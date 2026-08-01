@@ -7,7 +7,7 @@ Implements auto_buff_task.txt:
     # spec says "lvl." but the game's actual OCR text reads "lv." (confirmed against a real
     # join-request screenshot) — using the observed text, not the literal spec string.
       Accept member, Close request, Buff, Kick, Check request, wait 500ms
-Requirement: 800ms between every adb command (line 23 of auto_buff_task.txt).
+Requirement: 500ms between every adb command (line 23 of auto_buff_task.txt).
 Reads tap coordinates from MangoF_buff_click.txt, same as mu_auto.py.
 Usage:
   auto_buff.cmd                  # run the full autonomous loop
@@ -153,12 +153,9 @@ function Get-ScreenText {
 }
 
 function Test-ScanText {
-    param([string[]]$Names)
     $text = Get-ScreenText
     if ($text -notmatch [regex]::Escape("lv.")) { return $null }
-    $matched = $Names | Where-Object { $text -imatch [regex]::Escape($_) }
-    if (-not $matched) { return $null }
-    return ($matched -join ", ")
+    return "lv."
 }
 
 # ---------------------------------- main ----------------------------------
@@ -166,8 +163,8 @@ function Test-ScanText {
 Invoke-Adb -Arguments @("connect", $device)
 
 if ($Group -eq "Scan text") {
-    $match = Test-ScanText -Names $ScanNames
-    Write-Host "Scan text: $(if ($match) { "Yes + $match" } else { 'No' })"
+    $match = Test-ScanText
+    Write-Host "Scan text: $(if ($match) { 'Yes' } else { 'No' })"
     return
 }
 
@@ -184,11 +181,11 @@ Start-Sleep -Seconds 3
 Invoke-TapGroup -GroupName "Check request"
 Start-Sleep -Seconds 2
 while ($true) {
-    $match = Test-ScanText -Names $ScanNames
+    $match = Test-ScanText
     if ($match) {
         Invoke-TapGroup -GroupName "Accept member"
         Invoke-TapGroup -GroupName "Close request"
-        Write-Host "Scan text: Yes + $match"
+        Write-Host "Scan text: Yes"
         Invoke-TapGroup -GroupName "Buff"
         Invoke-TapGroup -GroupName "Kick"
         Write-Host "Buff done"
